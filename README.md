@@ -1,4 +1,8 @@
-![The night sky of a made-up person: six galaxies named Family, Friends, Work, Body, What's next and Inner life, joined by faint star trails](media/sky.jpg)
+<p align="center">
+  <a href="media/constellation-launch.mp4"><img src="media/constellation-launch.gif" alt="Launch video: flying into a purple galaxy that turns out to be a journal, writing two lines about a call with Dad, Claude picking one of them, and that line becoming a star" width="800"></a>
+  <br>
+  <a href="media/constellation-launch.mp4">Watch with sound</a> · The entries are made up.
+</p>
 
 # Constellation
 
