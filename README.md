@@ -1,0 +1,38 @@
+![The night sky of a made-up person: six galaxies named Family, Friends, Work, Body, What's next and Inner life, joined by faint star trails](media/sky.jpg)
+
+# Constellation
+
+A private nightly journal you fly through. Each entry becomes a star, and each part of your life becomes its own galaxy.
+
+- **Write** a few lines at night. Claude can pick the one that matters and place the star, or you can do it yourself.
+- **Find** any old entry by word, galaxy or month.
+- **Look back.** Old stars return after a week, a month and a year, and you can add what you think now.
+- **Trends** shows your sleep and how you rated your days. Claude can also point out what keeps coming up.
+
+## Get your own
+
+You need a Claude account that can make artifacts, and Claude Code or the Claude desktop app. In a terminal:
+
+```bash
+git clone https://github.com/Cole-Brashear/constellation-skill.git && mkdir -p ~/.claude/skills && cp -R constellation-skill/constellation ~/.claude/skills/
+```
+
+Start a new session and say "set up Constellation". Open the link it gives you, pick 3 to 7 galaxies and write your first entry. It works on your phone too, at the same link.
+
+Or download [`dist/constellation.skill`](dist/constellation.skill) and unzip it into `~/.claude/skills/`.
+
+## Who can read it
+
+Your entries live in your own Claude account, and the page's rules let only you read them. If you leave "Let Claude read each entry" on, Claude reads an entry when you save it. Don't make anyone an Editor of the page, because an Editor could change those rules.
+
+You can export everything as a file from Trends, whenever you want. Deleting the page deletes your entries for good, so export first.
+
+This is a place to think, and it's no substitute for talking to someone when you're struggling.
+
+## Try it first
+
+Download [`constellation.html`](constellation/assets/constellation.html) and open it in a browser. It shows a sample sky and saves nothing. The entries are made up.
+
+## License
+
+[MIT](LICENSE). Use it, change it, share it.
