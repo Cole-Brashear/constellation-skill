@@ -1,7 +1,7 @@
 <p align="center">
-  <a href="media/constellation-launch.mp4"><img src="media/constellation-launch.gif" alt="Launch video: flying into a purple galaxy that turns out to be a journal, writing two lines about a call with Dad, Claude picking one of them, and that line becoming a star" width="800"></a>
+  <a href="https://cole-brashear.github.io/constellation-skill/media/constellation-launch.mp4"><img src="media/constellation-launch.gif" alt="Launch video: flying into a purple galaxy that turns out to be a journal, writing two lines about a call with Dad, Claude picking one of them, and that line becoming a star" width="800"></a>
   <br>
-  <a href="media/constellation-launch.mp4">Watch with sound</a> · The entries are made up.
+  <a href="https://cole-brashear.github.io/constellation-skill/media/constellation-launch.mp4">Watch with sound</a> · <a href="https://cole-brashear.github.io/constellation-skill/constellation/assets/constellation.html">Fly through the sample sky</a>
 </p>
 
 # Constellation
@@ -35,7 +35,7 @@ This is a place to think, and it's no substitute for talking to someone when you
 
 ## Try it first
 
-Download [`constellation.html`](constellation/assets/constellation.html) and open it in a browser. It shows a sample sky and saves nothing. The entries are made up.
+[Open the sample sky](https://cole-brashear.github.io/constellation-skill/constellation/assets/constellation.html) in your browser. It saves nothing. The entries are made up.
 
 ## License
 
