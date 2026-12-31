@@ -9,6 +9,7 @@
 A private nightly journal you fly through. Each entry becomes a star, and each part of your life becomes its own galaxy.
 
 - **Write** a few lines at night. Claude can pick the one that matters and place the star, or you can do it yourself.
+- **Get a recap each week.** The first time you open it after Sunday, a card shows what was on your mind, what changed, and one question you left open. Every point links to your own entries. Your first recap comes after three.
 - **Find** any old entry by word, galaxy or month.
 - **Look back.** Old stars return after a week, a month and a year, and you can add what you think now.
 - **Trends** shows your sleep and how you rated your days. Claude can also point out what keeps coming up.
@@ -27,7 +28,7 @@ Or download [`dist/constellation.skill`](dist/constellation.skill) and unzip it 
 
 ## Who can read it
 
-Your entries live in your own Claude account, and the page's rules let only you read them. If you leave "Let Claude read each entry" on, Claude reads an entry when you save it. Don't make anyone an Editor of the page, because an Editor could change those rules.
+Your entries live in your own Claude account, and the page's rules let only you read them. If you leave "Let Claude read my entries" on, Claude reads an entry when you save it, and rereads up to two weeks of entries to write your weekly recap. Turn it off and neither happens. Don't make anyone an Editor of the page, because an Editor could change those rules.
 
 You can export everything as a file from Trends, whenever you want. Deleting the page deletes your entries for good, so export first.
 
