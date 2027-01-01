@@ -8,11 +8,10 @@
 
 A private nightly journal you fly through. Each entry becomes a star, and each part of your life becomes its own galaxy.
 
-- **Write** a few lines at night. Claude can pick the one that matters and place the star, or you can do it yourself.
+- **Write** a few lines at night and press Save. Claude picks the one that matters and places the star, and you can change either.
 - **Get a recap each week.** The first time you open it after Sunday, a card shows what was on your mind, what changed, and one question you left open. Every point links to your own entries. Your first recap comes after three.
-- **Find** any old entry by word, galaxy or month.
-- **Look back.** Old stars return after a week, a month and a year, and you can add what you think now.
-- **Trends** shows your sleep and how you rated your days. Claude can also point out what keeps coming up.
+- **Look back** to search every entry by word, galaxy or month, and to reread past recaps. Old stars also return after a week, a month and a year, and you can add what you think now.
+- **Rate the day or add your sleep** if you like, under "Add more". Look back then shows how you've been doing, and Claude can point out what keeps coming up.
 
 ## Get your own
 
@@ -30,7 +29,7 @@ Or download [`dist/constellation.skill`](dist/constellation.skill) and unzip it 
 
 Your entries live in your own Claude account, and the page's rules let only you read them. If you leave "Let Claude read my entries" on, Claude reads an entry when you save it, and rereads up to two weeks of entries to write your weekly recap. Turn it off and neither happens. Don't make anyone an Editor of the page, because an Editor could change those rules.
 
-You can export everything as a file from Trends, whenever you want. Deleting the page deletes your entries for good, so export first.
+You can copy everything out whenever you want: Look back, "How you've been doing", then "Export all entries". Deleting the page deletes your entries for good, so export first.
 
 This is a place to think, and it's no substitute for talking to someone when you're struggling.
 
