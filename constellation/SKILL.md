@@ -32,8 +32,8 @@ If you have no way to publish an artifact here, say so, and tell them to run thi
 ## Later requests
 
 - **Update to a newer version:** publish the new file to the same artifact, with the same capabilities. Entries live in the database, so they stay. Don't delete and recreate it. If their version had no weekly recap, tell them it's new: Claude rereads their entries for it, and the first one waits until they tap the card.
-- **Back up:** on the page, Trends, then "Export all entries".
-- **Change galaxies:** the sliders button on the page. Stars from a removed galaxy move to Unsorted. Adding a starter galaxy again brings its stars back.
+- **Back up:** on the page, Look back, "How you've been doing", then "Export all entries".
+- **Change galaxies:** on the page, Look back, then "Your galaxies". Look back appears after the first entry. Stars from a removed galaxy move to Unsorted. Adding a starter galaxy again brings its stars back.
 - **Add old journal entries:** ask first, because it means you read them. Write each to `entries/<YYYY-MM-DD>` as `{date, kind: "night", text, line, theme, scores: {}, sleepH: null, later: []}`. `line` is copied word for word from the entry, and `theme` is a galaxy id from `settings/sky`. Skip dates that already have an entry and tell the user which.
 - **Remove it:** deleting the artifact deletes every entry for good. Offer the export first and get a clear yes.
 

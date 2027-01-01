@@ -13,7 +13,7 @@
    IDEA: the glass of a ship's canopy: controls are faint light on dark glass, floating over space.
    PICTURE: the 3D universe fills the whole screen; everything else is a quiet overlay on it.
    COLOUR and TYPE: black space, starlight white at low opacity, each galaxy's own colour as the only accent; Instrument Serif over DM Sans.
-   LAYOUT: universe full bleed; title top left, actions top right, destinations as a floating pill at the bottom, entries in floating glass panels. */
+   LAYOUT: universe full bleed; title top left, two buttons at the bottom (write, look back), a way back to every galaxy top right once you fly in, entries in floating glass panels. */
 :root{color-scheme:dark;--ink:#f1f3fa;--soft:rgba(225,230,245,.68);--faint:rgba(225,230,245,.45);--rule:rgba(255,255,255,.11);--glass:rgba(14,17,30,.5);--glass2:rgba(255,255,255,.06);--hi:rgba(255,255,255,.9)}
 :root[data-theme=light]{color-scheme:dark}
 :root{--fd:'Instrument Serif',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--fdw:400}
@@ -26,10 +26,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .glass{background:var(--glass);border:1px solid var(--rule);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 40px rgba(0,0,0,.35)}
 
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-#c.drag{cursor:grabbing}
+#c.hit{cursor:pointer}#c.drag{cursor:grabbing}
 .labels{position:fixed;inset:0;pointer-events:none;z-index:2}
 .lab{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:6px 10px;font:var(--fdw) 24px/1 var(--fd);letter-spacing:.04em;color:rgba(241,243,250,.82);white-space:nowrap;pointer-events:auto;text-shadow:0 0 14px #000,0 0 3px #000;transition:color .2s,text-shadow .2s}
-.lab:hover{color:#fff;text-shadow:0 0 18px rgba(170,190,255,.8),0 0 3px #000}
+.lab:hover,.lab.on{color:#fff;text-shadow:0 0 18px rgba(170,190,255,.8),0 0 3px #000}
 .mk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;pointer-events:auto;border-radius:50%}
 .mk::before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid var(--c);opacity:.55;box-shadow:0 0 calc(3px + 22px*var(--g,.4)) var(--c);transition:transform .25s,opacity .25s;animation:breathe var(--bp,3.4s) ease-in-out infinite}
 .mk:hover::before,.mk.sel::before,.mk:focus-visible::before{opacity:1;transform:scale(1.4);animation:none}
@@ -47,20 +47,14 @@ h1{margin:0;font:var(--fdw) clamp(30px,3.8vw,44px)/1.05 var(--fd);letter-spacing
 .btn.main{background:rgba(255,255,255,.88);color:#0a0d18;border-color:transparent;box-shadow:0 0 24px rgba(190,205,255,.35)}
 .btn.main:hover{background:#fff;box-shadow:0 0 32px rgba(190,205,255,.55)}
 
-.nav{position:fixed;z-index:3;left:0;right:0;margin:0 auto;width:max-content;bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:2px;max-width:calc(100vw - 24px);overflow-x:auto;padding:5px;border-radius:999px;scrollbar-width:none;transition:opacity .25s}
-.nav::-webkit-scrollbar{display:none}
-.nav button{flex:none;min-height:38px;padding:0 13px;border:0;border-radius:999px;background:none;font-size:14px;letter-spacing:.03em;color:var(--soft);display:flex;align-items:center;gap:8px;transition:background .2s,color .2s}
-.nav button i{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
-.nav button:hover{color:var(--ink)}.nav button.on{background:rgba(255,255,255,.12);color:#fff}
-.ctrl{position:fixed;z-index:3;right:max(3vw,14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;transition:opacity .25s}
-.ctrl button{width:44px;height:44px;border-radius:50%;font-size:12px;letter-spacing:.04em;color:var(--soft);display:grid;place-items:center;padding:0}
-.ctrl button:hover{color:#fff;background:rgba(255,255,255,.12)}
-.ctrl svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round}
+.dock{position:fixed;z-index:3;left:0;right:0;margin:0 auto;width:max-content;bottom:max(20px,env(safe-area-inset-bottom));display:flex;gap:10px;transition:opacity .25s}
+.dock .btn{min-height:52px;padding:0 26px;font-size:16px}
+#home{white-space:nowrap;visibility:hidden;opacity:0;transition:opacity .3s}
+body.away:not(.reading) #home{visibility:visible;opacity:1}
+.intro{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 84px);width:min(560px,calc(100% - 48px));margin:0;text-align:center;font:var(--fdw) clamp(24px,3.2vw,31px)/1.3 var(--fd);letter-spacing:.01em;text-shadow:0 0 18px #000,0 0 4px #000;text-wrap:balance;pointer-events:none;transition:opacity .25s}
 .dest{position:fixed;z-index:2;left:50%;top:22%;transform:translateX(-50%);text-align:center;font-size:15px;line-height:1.4;color:var(--soft);letter-spacing:.06em;opacity:0;transition:opacity .7s;pointer-events:none;text-shadow:0 0 10px #000;width:min(90vw,520px)}
 .dest.on{opacity:1}.dest b{display:block;font:var(--fdw) 40px/1.1 var(--fd);letter-spacing:.12em;color:var(--ink);margin-bottom:8px;text-shadow:0 0 30px rgba(170,190,255,.5),0 0 3px #000}
-.hint3{position:fixed;z-index:2;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 64px);transform:translateX(-50%);font-size:14px;letter-spacing:.03em;color:var(--soft);pointer-events:none;transition:opacity 1s;white-space:nowrap;text-shadow:0 0 10px #000}
-.hint3.gone{opacity:0}
-body.reading .nav,body.reading .ctrl,body.reading .hint3{opacity:0;pointer-events:none}
+body.reading .dock,body.reading .intro{opacity:0;pointer-events:none}
 .note{position:fixed;z-index:2;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);transform:translateX(-50%);text-shadow:0 0 10px #000;width:min(66vw,320px);color:var(--soft);font-size:15px;text-align:center;max-width:320px}
 .tip{position:fixed;z-index:4;max-width:300px;padding:12px 15px;border-radius:16px;color:var(--ink);pointer-events:none;opacity:0;transition:opacity .15s;font-size:16px;line-height:1.4}
 .tip.on{opacity:1}.tip small{display:block;font-size:13px;color:var(--soft);margin-top:6px}
@@ -115,10 +109,17 @@ q.big{display:block;font:var(--fdw) clamp(24px,3.4vw,30px)/1.3 var(--fd);letter-
 #view .btn{min-height:36px;padding:0 14px;font-size:13px}
 #view .status:empty{display:none}
 #view:not(.more) #vIns,#view:not(.more) #vPair,#view:not(.more) #vFull,#view:not(.more) .ext{display:none}
-@media(max-width:600px){.lrow{flex-direction:column}.lab{font-size:18px}.ctrl{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);transform:none}
-  .hint3{white-space:normal;width:76%;text-align:center;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 120px)}
+@media(max-width:600px){.lrow{flex-direction:column}.lab{font-size:18px}
   .score{grid-template-columns:1fr}.trend{grid-template-columns:6.5em minmax(0,1fr) 3.2em}.pips button{width:44px}.sheet{border-radius:22px}}
 [hidden]{display:none!important}
+#write textarea{min-height:min(34vh,260px)}
+#wStatus,#wPriv{text-align:center}#wStatus:empty{display:none}#wPriv{margin:12px 0 0;font-size:13px}
+.more{width:100%;margin-top:10px;min-height:44px;border:0;background:none;color:var(--soft);font-size:15px}.more:hover{color:#fff}
+.card{display:block;width:100%;text-align:left;margin:16px 0 12px;padding:16px 18px;border-radius:18px;background:var(--glass2);border:1px solid var(--rule)}
+.card:hover{background:rgba(255,255,255,.1)}.card small{display:block;font-size:13px;color:var(--soft)}.card b{display:block;margin-top:3px;font:var(--fdw) 24px/1.3 var(--fd)}
+.go{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:52px;padding:10px 2px;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left}
+.go:hover{background:rgba(255,255,255,.04)}.go small{display:block;font-size:13px;color:var(--faint)}.go::after{content:"›";font-size:22px;color:var(--faint)}
+.picked{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft);display:flex;gap:10px;align-items:center;justify-content:space-between}.picked .btn{flex:none}
 /* finding, looking back, setup */
 #setup,#find{height:calc(100dvh - 120px)}
 .find{padding-right:52px}
@@ -133,7 +134,7 @@ q.big{display:block;font:var(--fdw) clamp(24px,3.4vw,30px)/1.3 var(--fd);letter-
 #view .step .btn{width:44px;min-height:44px;padding:0;font-size:18px}
 #view .step .btn:disabled{opacity:.3;cursor:default}
 #view .links{align-items:center}
-.back{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px);width:min(440px,calc(100% - 24px));border-radius:20px;padding:14px 52px 14px 18px;transition:opacity .4s}
+.back{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 66px);width:min(440px,calc(100% - 24px));border-radius:20px;padding:14px 52px 14px 18px;transition:opacity .4s}
 .back[hidden]{display:none}
 .back button.open{display:block;width:100%;border:0;background:none;text-align:left;padding:0}
 .back small{display:block;font-size:13px;color:var(--soft);margin-bottom:3px}
@@ -160,11 +161,10 @@ body.reading .back{opacity:0;pointer-events:none}
 .ck small{display:block;font-size:14px;color:var(--soft)}
 .pat{padding:14px 0;border-bottom:1px solid var(--rule)}.pat p{margin:0 0 6px}
 .pat button{display:block;border:0;background:none;padding:6px 0;text-align:left;font:var(--fdw) 18px/1.35 var(--fd);color:var(--soft)}.pat button:hover{color:#fff}
-@media(max-width:600px){header{gap:12px}h1{font-size:30px}.acts{width:100%}.acts .btn{padding:0 15px}.acts .main{margin-left:auto}
+@media(max-width:600px){h1{font-size:30px}.acts{flex:none}.acts .btn{padding:0 15px}header{flex-wrap:nowrap}
   #setup,#find{height:calc(100dvh - 76px)}.sheet{max-height:calc(100dvh - 76px);padding:22px 18px 24px}.sheet h2{font-size:31px;padding-right:44px}
-  .ctrl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px)}body.has-back .ctrl{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 172px)}
-  .nav button{min-height:44px}.glass,.btn{-webkit-backdrop-filter:none;backdrop-filter:none}.glass{background:rgba(14,17,30,.86)}.sheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(12,15,27)}
-  .dest{top:26%}.hint3{width:62%}}
+  .glass,.btn{-webkit-backdrop-filter:none;backdrop-filter:none}.glass{background:rgba(14,17,30,.86)}.sheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(12,15,27)}
+  .dest{top:26%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -174,15 +174,12 @@ body.reading .back{opacity:0;pointer-events:none}
 <header>
   <div><h1 id="title">Constellation</h1><div class="sub" id="sub"></div></div>
   <div class="acts">
-    <button class="btn" id="tFind">Find</button>
-    <button class="btn" id="tTrends">Trends</button>
-    <button class="btn main" id="tWrite">Tonight’s entry</button>
+    <button class="btn" id="home">All galaxies</button>
   </div>
 </header>
-<div class="ctrl" id="ctrl"><button class="glass" id="home" aria-label="Pull back to see every galaxy">All</button><button class="glass" id="tSetup" aria-label="Change your galaxies"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button class="glass" id="fs" aria-label="Full screen" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div class="dest" id="dest"></div>
-<div class="hint3" id="hint3">Pick a galaxy below, then tap a ringed star to read it. Drag to look around.</div>
-<nav class="nav glass" id="nav" aria-label="Galaxies"></nav>
+<p class="intro" id="intro" hidden>Write a few lines each night. Each one becomes a star. Every week, see what’s been on your mind.</p>
+<div class="dock"><button class="btn main" id="tWrite">Tonight’s entry</button><button class="btn" id="tFind" hidden>Look back</button></div>
 <div class="note" id="note" hidden></div>
 <div class="back glass" id="back" hidden><button class="open" id="bOpen"><small id="bWhen"></small><q id="bLine"></q></button><button class="x" id="bHide" aria-label="Not today">×</button></div>
 <div class="tip glass" id="tip" aria-hidden="true"></div>
@@ -191,22 +188,24 @@ body.reading .back{opacity:0;pointer-events:none}
   <button class="x" data-close aria-label="Close">×</button>
   <h2>Tonight</h2>
   <div class="meta" id="wDate"></div>
-  <label class="lbl" for="wText" id="wAsk">Write it out.</label>
-  <div class="hint" id="wPriv" style="margin:0 0 8px"></div>
-  <textarea id="wText" placeholder="What happened today, what’s on your mind, what you’re carrying…"></textarea>
-  <label class="lbl" for="wLine">The one line that matters. This becomes tonight’s star.</label>
-  <div class="lrow"><input type="text" id="wLine" maxlength="220" placeholder="Copy a line from above"><button class="btn" id="wPick" hidden>Let Claude pick</button></div>
-  <div class="hint" id="wIns"></div>
-  <span class="lbl">Galaxy</span>
-  <div class="lrow" id="wAutoRow"><div class="hint" id="wAuto" style="margin:0;align-self:center;flex:1"></div><button class="btn" id="wChange">Change</button></div>
-  <div class="chips" id="wTheme" hidden style="margin-top:10px"></div>
-  <div class="hint" id="wThemeHint"></div>
-  <span class="lbl">Fundamentals, 1 to 5</span>
-  <div id="wScores"></div>
-  <label class="lbl" for="wSleep">Hours slept last night, if you know. More sleep, brighter star.</label>
-  <input type="number" id="wSleep" step="0.1" min="0" max="16" inputmode="decimal">
-  <button class="btn main save" id="wSave">Add tonight’s star</button>
-  <div class="status" id="wStatus"></div>
+  <label class="lbl" for="wText" id="wAsk" style="margin-top:14px">What’s on your mind?</label>
+  <textarea id="wText" placeholder="A few lines is enough."></textarea>
+  <button class="btn main save" id="wSave" style="margin-top:14px">Save</button>
+  <div class="status" id="wStatus" role="status"></div>
+  <div class="hint" id="wPriv"></div>
+  <button class="more" id="wMore" aria-expanded="false" aria-controls="wExtra">Add more</button>
+  <div id="wExtra" hidden>
+    <label class="lbl" for="wLine" style="margin-top:6px">The line that becomes your star</label>
+    <div class="lrow"><input type="text" id="wLine" maxlength="220"><button class="btn" id="wPick" hidden>Let Claude pick</button></div>
+    <div class="hint" id="wIns"></div>
+    <span class="lbl">Galaxy</span>
+    <div class="chips" id="wTheme"></div>
+    <div class="hint" id="wThemeHint"></div>
+    <span class="lbl">How today went, 1 to 5</span>
+    <div id="wScores"></div>
+    <label class="lbl" for="wSleep">Hours slept last night. More sleep, brighter star.</label>
+    <input type="number" id="wSleep" step="0.1" min="0" max="16" inputmode="decimal">
+  </div>
 </section>
 
 <section class="sheet" id="view" aria-label="Star">
@@ -217,6 +216,7 @@ body.reading .back{opacity:0;pointer-events:none}
   <div id="vPair"></div>
   <div class="mini" id="vMini"></div>
   <div class="full" id="vFull" hidden></div>
+  <div class="picked" id="vPicked" hidden><span id="vPickedText"></span><button class="btn" id="vChange">Change</button></div>
   <div class="later" id="vLater" hidden><div id="vNotes"></div><label for="vNow">Looking at this now, what would you add?</label><div class="lrow"><input type="text" id="vNow" maxlength="400"><button class="btn" id="vAdd">Add</button></div></div>
   <div class="links">
     <button class="btn" id="vWeek" hidden>Back</button>
@@ -250,11 +250,17 @@ body.reading .back{opacity:0;pointer-events:none}
   <div id="tWeeks"></div>
 </section>
 
-<section class="sheet" id="find" aria-label="Find a star">
+<section class="sheet" id="find" aria-label="Look back">
   <button class="x" data-close aria-label="Close">×</button>
-  <h2>Find a star</h2>
-  <label class="lbl" for="fText" style="margin-top:12px">Search every entry</label>
-  <input type="text" id="fText" autocomplete="off" placeholder="A word, a name, a month">
+  <h2>Look back</h2>
+  <input type="text" id="fText" autocomplete="off" aria-label="Search every entry" placeholder="Search a word, a name, a month" style="margin-top:14px">
+  <div id="lHome">
+    <button class="card" id="lWeek" hidden><small id="lWhen"></small><b id="lHead"></b></button>
+    <button class="go" id="tTrends"><span>How you’ve been doing<small>Scores, sleep, past recaps and export</small></span></button>
+    <button class="go" id="tSetup"><span>Your galaxies<small>Add, rename or remove them, or change what Claude reads</small></span></button>
+    <button class="go" id="fs" hidden><span>Full screen</span></button>
+    <span class="lbl">Every entry</span>
+  </div>
   <div class="fl" id="fGal"></div>
   <div class="hint" id="fCount"></div>
   <div id="fList"></div>
@@ -264,7 +270,7 @@ body.reading .back{opacity:0;pointer-events:none}
 <section class="sheet" id="setup" aria-label="Your galaxies">
   <button class="x" data-close id="sX" aria-label="Close">×</button>
   <h2 id="sHead">What is your life made of right now?</h2>
-  <div class="ins" id="sSub" style="margin-top:8px">Pick 3 to 7. Each one becomes a galaxy, and every entry becomes a star in one of them.</div>
+  <div class="ins" id="sSub" style="margin-top:8px"></div>
   <div class="chips" id="sPick" style="margin-top:16px"></div>
   <span class="lbl" id="sLbl">Rename them in your own words</span>
   <div id="sRows"></div>
@@ -481,7 +487,7 @@ function look(e,f){const z=V.mul(f,-1),x=V.norm(cross([0,1,0],z)),y=cross(z,x);r
 function mul4(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o}
 
 /* ---------- your stars ---------- */
-let STARS=[],JOUR={n:0,b:null},HALO={n:0,b:null},CL={n:0},marks=[],labs=[],navBtns=[],active=null,focusT3=null;
+let STARS=[],JOUR={n:0,b:null},HALO={n:0,b:null},CL={n:0},marks=[],labs=[],active=null,focusT3=null;
 function freeBufs(o){if(o&&o.b)Object.values(o.b).forEach(b=>gl.deleteBuffer(b));if(o&&o.p&&o.p instanceof WebGLBuffer)['p','c','e'].forEach(k=>gl.deleteBuffer(o[k]))}
 function buildStars(list){
   freeBufs(JOUR);freeBufs(HALO);freeBufs(CL);STARS=[];const P=[],C=[],S=[],T=[],H=[],L=[],HP=[],HC=[],HS=[],HT=[],HH=[];
@@ -502,17 +508,14 @@ function buildStars(list){
   JOUR={n:STARS.length,b:STARS.length?{p:mk(P),c:mk(C),s:mk(S),t:mk(T),h:mk(H)}:null};
   HALO={n:HS.length,b:HS.length?{p:mk(HP),c:mk(HC),s:mk(HS),t:mk(HT),h:mk(HH)}:null};
   CL=L.length?{p:mk(L.flat()),c:mk(L.flatMap(()=>[.5,.56,.72])),e:mk(L.map(()=>0)),n:L.length}:{n:0};
-  marks.forEach(b=>b.remove());labs.forEach(l=>l.b.remove());$('#nav').textContent='';
-  marks=STARS.map(s=>{const b=document.createElement('button');b.className='mk';b.style.setProperty('--c',s.t.col3);if(s.gk!=null)b.style.setProperty('--g',s.gk.toFixed(2));b.setAttribute('aria-label',s.e.line||'A star');
+  marks.forEach(b=>b.remove());labs.forEach(l=>l.b.remove());
+  marks=STARS.map(s=>{const b=document.createElement('button');b.className='mk';b.style.display='none';b.style.setProperty('--c',s.t.col3);if(s.gk!=null)b.style.setProperty('--g',s.gk.toFixed(2));b.setAttribute('aria-label',s.e.line||'A star');
     b.onmouseenter=b.onfocus=()=>{focusT3=s.t;showTip(s.e,b)};b.onmouseleave=b.onblur=()=>{focusT3=null;hideTip()};
     b.onclick=ev=>{ev.stopPropagation();take();openStar(s.e,b)};$('#labels').appendChild(b);return b});
   const shown=THEMES.filter(t=>t.id!=='loose'||STARS.some(s=>s.t===t));
-  labs=shown.map(t=>{const b=document.createElement('button');b.className='lab';b.textContent=t.name;
-    b.onclick=()=>{take();closeAll();goTheme(t)};b.onmouseenter=()=>focusT3=t;b.onmouseleave=()=>focusT3=null;$('#labels').appendChild(b);return{t,b}});
-  navBtns=shown.map(t=>{const b=document.createElement('button');b.innerHTML=`<i style="--c:${t.col3}"></i>${esc(t.name)}`;b.dataset.t=t.id;
-    b.onclick=()=>{take();closeAll();goTheme(t)};$('#nav').appendChild(b);return b});
-  setActive(active)}
-function setActive(t){active=t;navBtns.forEach(b=>b.classList.toggle('on',!!t&&b.dataset.t===t.id))}
+  labs=shown.map(t=>{const b=document.createElement('button');b.className='lab';b.textContent=t.name;b.style.opacity=0;b.style.pointerEvents='none';
+    b.onclick=()=>{take();closeAll();goTheme(t)};b.onmouseenter=()=>focusT3=t;b.onmouseleave=()=>focusT3=null;$('#labels').appendChild(b);return{t,b}})}
+function setActive(t){active=t}
 
 /* ---------- ship ---------- */
 const FOV=1.0;let VW,VH,dpr;
@@ -532,39 +535,52 @@ function goTheme(t){setActive(t);const back=V.norm(V.sub(ship.pos,t.c));const to
   travel(to,t.c,0,'Traveling to '+t.name,()=>{dest.innerHTML='<b>'+esc(t.name)+'</b>'+esc(count(t));dest.classList.add('on');arriveT=setTimeout(()=>dest.classList.remove('on'),3800)})}
 function flyToStar(e){const s=STARS.find(x=>x.e===e||x.e.id===e.id);if(!s)return;setActive(s.t);
   const back=V.norm(V.sub(ship.pos,s.p));travel(V.add(s.p,V.add(V.mul(back,150),[0,10,0])),V.add(s.p,[0,-48,0]),0,'')}
-function project(p){const v=[0,1,2,3].map(r=>MVP[r]*p[0]+MVP[4+r]*p[1]+MVP[8+r]*p[2]+MVP[12+r]);if(v[3]<=1)return null;return{x:(v[0]/v[3]+1)/2*VW,y:(1-v[1]/v[3])/2*VH,w:v[3]}}
+function project(p){if(!MVP)return null;const v=[0,1,2,3].map(r=>MVP[r]*p[0]+MVP[4+r]*p[1]+MVP[8+r]*p[2]+MVP[12+r]);if(v[3]<=1)return null;return{x:(v[0]/v[3]+1)/2*VW,y:(1-v[1]/v[3])/2*VH,w:v[3]}}
 
 /* ---------- input ---------- */
-const ptr=new Map();let moved=0,pinch=0;const keys=new Set();
-function take(){touched=true;if(auto){auto=null;dest.classList.remove('on')}$('#hint3').classList.add('gone')}
+const canHover3=matchMedia('(hover:hover)').matches,ptr=new Map();let moved=0,pinch=0;const keys=new Set();
+function take(){touched=true;if(auto){auto=null;dest.classList.remove('on')}}
 cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch{}ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;take();aim.vy=aim.vp=0;aim.lastMove=performance.now();cv.classList.add('drag')});
 cv.addEventListener('pointermove',e=>{if(!ptr.size)return;const pr=ptr.get(e.pointerId);if(!pr)return;ptr.set(e.pointerId,[e.clientX,e.clientY]);
-  if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)thrust((d-pinch)*.12);pinch=d;return}
+  if(ptr.size===2){const [a,b]=[...ptr.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)thrust((d-pinch)*.12,ray((a[0]+b[0])/2,(a[1]+b[1])/2));pinch=d;return}
   const dx=e.clientX-pr[0],dy=e.clientY-pr[1];moved+=Math.abs(dx)+Math.abs(dy);
   const k=FOV*.9/VH,now=performance.now(),dtm=Math.max(8,now-aim.lastMove);aim.lastMove=now;
   aim.yaw-=dx*k;aim.pitch=Math.max(-1.45,Math.min(1.45,aim.pitch+dy*k));
   aim.vy=aim.vy*.6+(-dx*k/dtm*16.67)*.4;aim.vp=aim.vp*.6+(dy*k/dtm*16.67)*.4});
 const upE=e=>{ptr.delete(e.pointerId);pinch=0;if(performance.now()-aim.lastMove>90)aim.vy=aim.vp=0;if(!ptr.size)cv.classList.remove('drag');if(moved<6&&e.type==='pointerup')clickAt(e.clientX,e.clientY)};
 cv.addEventListener('pointerup',upE);cv.addEventListener('pointercancel',upE);
-cv.addEventListener('wheel',e=>{e.preventDefault();take();thrust(-e.deltaY*.035)},{passive:false});
-function thrust(a){const f=fwd();ship.vel=V.add(ship.vel,V.mul(f,a));const sp=V.len(ship.vel);if(sp>40)ship.vel=V.mul(ship.vel,40/sp)}
+cv.addEventListener('wheel',e=>{e.preventDefault();take();thrust(-e.deltaY*(e.deltaMode===1?33:1)*.035,ray(e.clientX,e.clientY))},{passive:false});
+/* far from every galaxy you cover ground fast; close in you slow down enough to pick a star */
+const nearest=()=>Math.min(...labs.map(l=>V.len(V.sub(ship.pos,l.t.c))),20000);
+const topSpeed=()=>Math.max(40,nearest()*.028);
+function capSpeed(){const m=topSpeed(),sp=V.len(ship.vel);if(sp>m)ship.vel=V.mul(ship.vel,m/sp)}
+function thrust(a,dir){ship.vel=V.add(ship.vel,V.mul(dir||fwd(),a*Math.max(1,nearest()/350)));capSpeed()}
+function ray(x,y){const f=fwd(),r=V.norm(cross(f,[0,1,0])),u=cross(r,f),h=Math.tan(FOV/2);
+  return V.norm(V.add(f,V.add(V.mul(r,(x/VW*2-1)*h*VW/VH),V.mul(u,(1-y/VH*2)*h))))}
+/* zooming out stops a little past the full view, so nobody ends up lost in the dark */
+function leash(){const c=homeLook(),m=V.len(V.sub(homePos(),c))*1.3,d=V.sub(ship.pos,c),l=V.len(d);if(l>m){ship.pos=V.add(c,V.mul(d,m/l));ship.vel=[0,0,0]}}
 const typing=e=>e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')||document.body.classList.contains('reading');
 addEventListener('keydown',e=>{if(typing(e))return;if(['KeyW','KeyS','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft'].includes(e.code)){keys.add(e.code);take();e.preventDefault()}});
 addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>keys.clear());
 {const fs=$('#fs'),el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen;
   if(req&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){fs.hidden=false;
-    fs.onclick=async()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await req.call(el)}
+    fs.onclick=async()=>{closeAll();try{if(document.fullscreenElement||document.webkitFullscreenElement)await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await req.call(el)}
       catch{dest.textContent='Full screen is blocked here';dest.classList.add('on');setTimeout(()=>dest.classList.remove('on'),2500)}}}}
 $('#home').onclick=()=>{take();closeAll();setActive(null);travel(homePos(),homeLook(),0,'Pulling back')};
 function clickAt(x,y){let best=null,bd=matchMedia('(pointer:coarse)').matches?38:26;for(const s of STARS){const q=project(s.p);if(!q||q.w>2600)continue;const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=s}}
-  if(best)openStar(best.e,marks[STARS.indexOf(best)])}
-['nav','ctrl'].forEach(id=>['pointerdown','wheel'].forEach(ev=>$('#'+id).addEventListener(ev,e=>e.stopPropagation())));
-setTimeout(()=>$('#hint3').classList.add('gone'),12000);
+  if(best){openStar(best.e,marks[STARS.indexOf(best)]);return}
+  const t=galaxyAt(x,y);if(t){closeAll();goTheme(t)}}
+function galaxyAt(x,y){let best=null,bd=1;const least=matchMedia('(pointer:coarse)').matches?44:34;
+  for(const {t} of labs){if(V.len(V.sub(ship.pos,t.c))<1700)continue;const q=project(t.c);if(!q)continue;
+    const d=Math.hypot(q.x-x,q.y-y)/Math.max(least,820/q.w*VH/(2*Math.tan(FOV/2)));if(d<bd){bd=d;best=t}}
+  return best}
+function hoverGalaxy(t){focusT3=t;cv.classList.toggle('hit',!!t);labs.forEach(l=>l.b.classList.toggle('on',l.t===t))}
+if(canHover3){cv.addEventListener('pointermove',e=>{if(!ptr.size)hoverGalaxy(galaxyAt(e.clientX,e.clientY))});cv.addEventListener('pointerleave',()=>hoverGalaxy(null))}
 
 /* ---------- render ---------- */
 gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
 const T0=performance.now();let lastT=T0,prevPos=[...ship.pos];
-travel(homePos(),homeLook(),6500,'');
+{const h=homePos(),l=homeLook(),a=angTo(V.sub(l,h));ship.pos=V.add(l,V.mul(V.sub(h,l),1.3));prevPos=[...ship.pos];ship.yaw=aim.yaw=a.yaw;ship.pitch=aim.pitch=a.pitch;travel(h,l,2600,'')}
 function drawPts(L,mat,o){if(!L.b)return;gl.useProgram(PT);resetA();gl.uniformMatrix4fv(PT.u.m,false,mat);gl.uniform1f(PT.u.k,VH*dpr/(2*Math.tan(FOV/2)));
   gl.uniform1f(PT.u.time,(performance.now()-T0)/1000);gl.uniform3fv(PT.u.cam,ship.pos);gl.uniform1f(PT.u.box,o.box||0);gl.uniform1f(PT.u.soft,o.soft||0);
   gl.uniform1f(PT.u.fixedpx,o.fixed||0);gl.uniform1f(PT.u.maxp,Math.min(MAXPS,o.maxp||150*dpr));gl.uniform1f(PT.u.dpr,dpr);gl.uniform1f(PT.u.minp,(o.minp||2.4)*dpr);gl.uniform1f(PT.u.keep,o.minp?1:0);
@@ -575,7 +591,7 @@ const stillSheet=()=>!auto&&!!document.querySelector('.sheet.open:not(#view)');
 let slow=0,seen=0;
 function pace(ms){if(ms>200)return;slow+=ms;if(++seen<50)return;const a=slow/seen;slow=seen=0;if(a>24&&sharp>.55){sharp=Math.max(.55,sharp*.8);resize()}}
 function frame(now){if(stillSheet()){lastT=now;requestAnimationFrame(frame);return}
-  pace(now-lastT);const dt=Math.min(3,(now-lastT)/16.67);lastT=now;
+  pace(now-lastT);const dt=Math.min(8,(now-lastT)/16.67);lastT=now;
   if(auto){const t=Math.min(1,(now-auto.t0)/auto.ms),k=ease(t);
     const arc=Math.sin(t*Math.PI)*Math.min(1100,V.len(V.sub(auto.to,auto.from))*.12);
     ship.pos=V.add(V.add(auto.from,V.mul(V.sub(auto.to,auto.from),k)),[0,arc,0]);
@@ -589,8 +605,9 @@ function frame(now){if(stillSheet()){lastT=now;requestAnimationFrame(frame);retu
     if(keys.has('ArrowLeft'))aim.vy=.022;if(keys.has('ArrowRight'))aim.vy=-.022;
     if(!ptr.size){aim.yaw+=aim.vy*dt;aim.pitch=Math.max(-1.45,Math.min(1.45,aim.pitch+aim.vp*dt));const fr=Math.pow(.92,dt);aim.vy*=fr;aim.vp*=fr}
     const sm=1-Math.pow(.78,dt);ship.yaw+=(aim.yaw-ship.yaw)*sm;ship.pitch+=(aim.pitch-ship.pitch)*sm;
-    ship.vel=V.mul(ship.vel,Math.pow(.955,dt));
-    ship.pos=V.add(ship.pos,V.mul(V.add(ship.vel,V.mul(f,touched?0:cruise)),dt))}
+    ship.vel=V.mul(ship.vel,Math.pow(.955,dt));capSpeed();
+    ship.pos=V.add(ship.pos,V.mul(V.add(ship.vel,V.mul(f,touched?0:cruise)),dt));leash()}
+  {const c=homeLook();document.body.classList.toggle('away',V.len(V.sub(ship.pos,c))<V.len(V.sub(homePos(),c))*.75)}
   const vel=V.mul(V.sub(ship.pos,prevPos),1/Math.max(dt,.001));prevPos=[...ship.pos];const speed=V.len(vel);
   const f=fwd(),Pm=persp(FOV,VW/VH,.5,90000);MVP=mul4(Pm,look(ship.pos,f));const SKYM=mul4(Pm,look([0,0,0],f));
   {let near=LOOSE,nd=1e9;for(const t of THEMES){const d=V.len(V.sub(ship.pos,t.c));if(d<nd){nd=d;near=t}}
@@ -608,7 +625,7 @@ function frame(now){if(stillSheet()){lastT=now;requestAnimationFrame(frame);retu
   drawPts(HALO,MVP,{soft:1,maxp:MAXPS});
   drawPts(JOUR,MVP,{minp:4.5});
   for(const {t,b} of labs){const far=V.len(V.sub(ship.pos,t.c))>2400;const q=project([t.c[0],t.c[1]+(t.c[2]>0&&VW/VH>=.8&&ship.pos[2]>4000?-900:820),t.c[2]]);
-    if(!far||!q||q.w>60000||q.y<110||q.y>VH-70||q.x<0||q.x>VW){b.style.opacity=0;b.style.pointerEvents='none';continue}
+    if(!far||!q||q.w>60000||q.y<110||q.y>VH-84||q.x<0||q.x>VW){b.style.opacity=0;b.style.pointerEvents='none';continue}
     b.style.opacity=1;b.style.pointerEvents='auto';const hw=b.offsetWidth/2;b.style.left=Math.max(hw+4,Math.min(VW-hw-4,q.x))+'px';b.style.top=q.y+'px';b.style.fontSize=Math.max(16,Math.min(30,22*2000/q.w))+'px'}
   STARS.forEach((s,i)=>{const b=marks[i],q=project(s.p);
     if(!q||q.w>2600||q.x<-20||q.x>VW+20||q.y<-20||q.y>VH+20){b.style.display='none';return}
@@ -619,6 +636,7 @@ function frame(now){if(stillSheet()){lastT=now;requestAnimationFrame(frame);retu
 requestAnimationFrame(frame);
 
 function drawSky(){
+  $('#tFind').hidden=!entries.length;$('#intro').hidden=!(live&&settings&&!entries.length);
   buildStars(entries);
   $('#title').textContent=settings?.name?settings.name+'’s Constellation':'Constellation';
   $('#sub').textContent=live?'':'Sample sky. These entries are made up.';
@@ -637,14 +655,14 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeAll);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 function openStar(e,btn){
-  current=e;openSheet('view');$('#vWeek').hidden=true;btn&&btn.classList.add('on');$('#view').classList.remove('more');$('#vMore').textContent='More';$('#vRead').textContent='Read the full entry';
+  current=e;openSheet('view');$('#vPicked').hidden=true;$('#vWeek').hidden=true;btn&&btn.classList.add('on');$('#view').classList.remove('more');$('#vMore').textContent='More';$('#vRead').textContent='Read the full entry';
   flyToStar(e);
   const t=themeOf(e);
   $('#vMeta').textContent=t.name+' · '+nice(e.date||e.id);
   $('#vLine').textContent=e.line||'(no line picked)';$('#vIns').textContent=e.insight||'';$('#vIns').hidden=!e.insight;
   $('#vPair').innerHTML=(e.obstacle||e.next)?`<div class="pair"><div><span>In the way</span>${esc(e.obstacle||'Not named yet')}</div><div><span>Next step</span>${esc(e.next||'Not named yet')}</div></div>`:'';
   const sh=sleepOf(e);
-  $('#vMini').innerHTML=(e.scores?FUND.map(f=>`<span>${esc(f.name)} <b>${esc(e.scores[f.id]??'–')}</b></span>`).join(''):'')+(Number.isFinite(sh)?`<span>Slept <b>${esc(sh)}h</b></span>`:'');
+  $('#vMini').innerHTML=(Object.keys(e.scores||{}).length?FUND.map(f=>`<span>${esc(f.name)} <b>${esc(e.scores[f.id]??'–')}</b></span>`).join(''):'')+(Number.isFinite(sh)?`<span>Slept <b>${esc(sh)}h</b></span>`:'');
   $('#vFull').textContent=e.text||'';$('#vFull').hidden=true;
   $('#vRead').hidden=!e.text;$('#vEdit').hidden=!live;$('#vStatus').textContent='';paintLater();
   const line=inGalaxy(e),i=line.findIndex(x=>x.id===e.id);$('#vOld').disabled=i<1;$('#vNew').disabled=i<0||i>=line.length-1;
@@ -655,7 +673,7 @@ $('#vCopy').onclick=async()=>{const e=current;if(!e)return;
   const txt=nice(e.date||e.id)+'\n\n'+(e.text?e.text+'\n\n':'')+'"'+(e.line||'')+'"';
   try{await navigator.clipboard.writeText(txt);$('#vStatus').textContent='Copied. Paste it wherever you want to share it.'}
   catch{$('#vStatus').textContent='Copy was blocked here. Select the text above instead.';$('#vFull').hidden=false}};
-$('#vEdit').onclick=()=>openWrite(current.id);
+$('#vEdit').onclick=$('#vChange').onclick=()=>openWrite(current.id);
 
 /* step through a galaxy, oldest to newest */
 const byDate=(a,b)=>dayOf(a)<dayOf(b)?-1:dayOf(a)>dayOf(b)?1:0;
@@ -673,12 +691,14 @@ function paintFind(){
   $('#fGal').innerHTML=[{id:'',name:'All'},...THEMES.filter(t=>t!==LOOSE||entries.some(e=>themeOf(e)===LOOSE))].map(t=>`<button class="chip${t.id===fGal?' on':''}" data-g="${esc(t.id)}">${esc(t.name)}</button>`).join('');
   $('#fCount').textContent=hits.length?(hits.length===1?'1 star':hits.length+' stars'):entries.length?'No stars match. Try fewer words or another galaxy.':'No stars yet. Write tonight’s entry to add the first.';
   $('#fList').innerHTML=hits.slice(0,fShow).map(e=>`<button class="hit" data-id="${esc(e.id)}"><i style="--c:${themeOf(e).col3}"></i><b>${esc(e.line||'(no line picked)')}</b><small>${esc(nice(dayOf(e)))} in ${esc(themeOf(e).name)}</small></button>`).join('');
-  $('#fMore').hidden=hits.length<=fShow}
+  $('#fMore').hidden=hits.length<=fShow;
+  const w=lastRecap();$('#lHome').hidden=!!q.length;$('#lWeek').hidden=!w;if(w){$('#lWhen').textContent=weekName(w);$('#lHead').textContent=w.headline}}
 function openFind(){fGal='';fShow=40;$('#fText').value='';paintFind();openSheet('find')}
 $('#tFind').onclick=e=>{e.stopPropagation();take();openFind()};
 $('#fText').addEventListener('input',()=>{fShow=40;paintFind()});
 $('#fGal').onclick=e=>{const b=e.target.closest('.chip');if(b){fGal=b.dataset.g;fShow=40;const x=$('#fGal').scrollLeft;paintFind();$('#fGal').scrollLeft=x}};
 $('#fList').onclick=e=>{const b=e.target.closest('.hit'),x=b&&entries.find(y=>y.id===b.dataset.id);if(x)openStar(x)};
+$('#lWeek').onclick=()=>{take();openRecap(lastRecap().id)};
 $('#fMore').onclick=()=>{fShow+=40;paintFind()};
 
 /* old stars come back: a year, six months, three months, a month or a week ago, else one not seen for a while */
@@ -691,9 +711,9 @@ function lookBack(){
   if(hide!==today){
     for(const [d,w,g] of[[365,'A year ago',2],[182,'Six months ago',2],[91,'Three months ago',2],[30,'A month ago',1],[7,'A week ago',0]]){pick=entries.find(e=>e.line&&Math.abs(ago(e)-d)<=g);if(pick){when=w;break}}
     if(!pick){const old=entries.filter(e=>e.line&&ago(e)>14).sort((a,b)=>(past[a.id]||'')<(past[b.id]||'')?-1:(past[a.id]||'')>(past[b.id]||'')?1:hash(a.id+today)-hash(b.id+today));pick=old[0];if(pick)when=nice(dayOf(pick))}}
-  backStar=pick||null;$('#back').hidden=!pick;document.body.classList.toggle('has-back',!!pick);
-  if(pick){$('#bWhen').textContent=when;$('#bLine').textContent=pick.line;$('#hint3').hidden=true}}
-function hideBack(){try{localStorage.setItem('back:off',jday())}catch{}$('#back').hidden=true;document.body.classList.remove('has-back')}
+  backStar=pick||null;$('#back').hidden=!pick;
+  if(pick){$('#bWhen').textContent=when;$('#bLine').textContent=pick.line}}
+function hideBack(){try{localStorage.setItem('back:off',jday())}catch{}$('#back').hidden=true;}
 $('#bHide').onclick=()=>{if(backWeek)try{localStorage.setItem('recap:off',backWeek)}catch{}hideBack()};
 $('#bOpen').onclick=()=>{if(backWeek){const id=backWeek;hideBack();take();openRecap(id);return}
   const e=backStar;if(!e)return;try{const p=JSON.parse(localStorage.getItem('back:seen')||'{}');p[e.id]=jday();localStorage.setItem('back:seen',JSON.stringify(p))}catch{}
@@ -711,6 +731,7 @@ $('#vNow').addEventListener('keydown',e=>{if(e.key==='Enter')$('#vAdd').click()}
 /* weekly recap: Monday to Sunday, written the first time the page opens after the week ends.
    A new sky gets its first one after three entries. Saved as recaps/<Monday>, or recaps/first. */
 let recaps=[],recapsReady=false,recapBusy=null;
+const lastRecap=()=>[...recaps].sort((a,b)=>a.to<b.to?1:-1)[0];
 const shift=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return dkey(d)};
 const mondayOf=k=>shift(k,-((parseD(k).getDay()+6)%7));
 const between=(a,b)=>entries.filter(e=>e.kind!=='seed'&&(e.text||e.line)&&dayOf(e)>=a&&dayOf(e)<=b).sort(byDate);
@@ -722,12 +743,12 @@ function dueWeek(){
   const set=between('0000',jday()).slice(-7);
   return set.length>=3?{id:'first',from:dayOf(set[0]),to:dayOf(set[set.length-1]),set,before:[]}:null}
 const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
-function weekCard(id,small,text){backWeek=id;$('#back').classList.add('week');$('#bWhen').textContent=small;$('#bLine').textContent=text;$('#back').hidden=false;document.body.classList.add('has-back');$('#hint3').hidden=true}
+function weekCard(id,small,text){backWeek=id;$('#back').classList.add('week');$('#bWhen').textContent=small;$('#bLine').textContent=text;$('#back').hidden=false;}
 const weekName=r=>r.id==='first'?'Your first few entries':'Your week, '+span(r);
 const span=r=>{const f=k=>parseD(k).toLocaleDateString(undefined,{month:'short',day:'numeric'});return f(r.from)+' to '+f(r.to)};
 function checkRecap(){
   if(!recapsReady||saving||recapBusy)return;
-  const fresh=[...recaps].sort((a,b)=>a.to<b.to?1:-1)[0];
+  const fresh=lastRecap();
   if(fresh&&!fresh.opened&&lsGet('recap:off')!==fresh.id){weekCard(fresh.id,weekName(fresh),fresh.headline);return}
   if(!live||!ai())return;
   const w=dueWeek();if(!w||lsGet('recap:off')===w.id)return;
@@ -805,7 +826,7 @@ const demoRecap=()=>({id:'demo',from:jday(7),to:jday(1),nights:6,headline:'You s
 let needSetup=false,sList=[];
 function openSetup(){const first=!settings;
   sList=(settings?.galaxies||[]).map(g=>({...g}));$('#sName').value=settings?.name||'';$('#sAi').checked=settings?settings.ai!==false:true;$('#sAiRow').hidden=!sample&&live;
-  $('#sHead').textContent=first?'What is your life made of right now?':'Your galaxies';$('#sSave').textContent=first?'Make my sky':'Save changes';$('#sX').hidden=first&&live;$('#sStatus').textContent='';
+  $('#sHead').textContent=first?'What is your life made of right now?':'Your galaxies';$('#sSub').textContent=first?'Write a few lines each night, and each one becomes a star. Pick 3 to 7 galaxies for them to live in.':'Keep between 3 and 7. Every entry is a star in one of them.';$('#sSave').textContent=first?'Make my sky':'Save changes';$('#sX').hidden=first&&live;$('#sStatus').textContent='';
   paintSetup();openSheet('setup')}
 function paintSetup(){
   const own=sList.filter(g=>!STARTERS.some(s=>s.id===g.id)).length;
@@ -849,48 +870,56 @@ $('#tPat').onclick=e=>{const b=e.target.closest('button'),x=b&&entries.find(y=>y
 let wTheme='loose',wScores={},wManual=false;
 function paintChips(){$('#wTheme').innerHTML=THEMES.map(t=>`<button class="chip" data-t="${esc(t.id)}">${esc(t.name)}</button>`).join('')}
 $('#wTheme').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;wTheme=b.dataset.t;wManual=true;paintW()};
-$('#wChange').onclick=()=>{$('#wTheme').hidden=!$('#wTheme').hidden};
+function showExtra(on){$('#wExtra').hidden=!on;$('#wMore').textContent=on?'Show less':'Add more';$('#wMore').setAttribute('aria-expanded',on)}
+$('#wMore').onclick=()=>showExtra($('#wExtra').hidden);
 $('#wScores').innerHTML=FUND.map(f=>`<div class="score"><span>${esc(f.name)}<small>${esc(f.hint)}</small></span><div class="pips" data-f="${f.id}">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${esc(f.name)} ${n}">${n}</button>`).join('')}</div></div>`).join('');
 $('#wScores').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.closest('.pips').dataset.f;wScores[f]=Number(b.dataset.n);paintW()};
-function paintW(){const t=THEMES.find(t=>t.id===wTheme)||THEMES[THEMES.length-1];
-  $('#wThemeHint').textContent=(wManual||wPlaced||!ai())?t.d:'';
-  $('#wAuto').textContent=!ai()?'':wManual?'You put this in '+t.name+'.':wPlaced?'Claude put this in '+t.name+'.':'Claude will place it when you save.';
-  $('#wAutoRow').hidden=!ai();if(!ai())$('#wTheme').hidden=false;$('#wPriv').textContent=ai()?'Only you can open it. Claude reads it when you save'+(settings?.recaps?', and again for your weekly recap.':'.'):'Only you can open it.';document.querySelectorAll('#wTheme .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===wTheme));
+function paintW(){const t=THEMES.find(t=>t.id===wTheme)||THEMES[THEMES.length-1],auto=ai()||!live,set=wManual||wPlaced||!auto;
+  $('#wThemeHint').textContent=set?(wPlaced&&!wManual?'Claude put this in '+t.name+'. ':'')+t.d:'Claude picks one when you save.';
+  $('#wLine').placeholder=auto?'Claude picks one when you save':'Copy a line from above';
+  $('#wPriv').textContent=!live?'This is the sample sky, so nothing you write here is saved.':ai()?'Only you can open it. Claude reads it when you save'+(settings?.recaps?', and again for your weekly recap.':'.'):'Only you can open it.';
+  document.querySelectorAll('#wTheme .chip').forEach(c=>c.classList.toggle('on',set&&c.dataset.t===wTheme));
   document.querySelectorAll('#wScores .pips').forEach(p=>p.querySelectorAll('button').forEach(b=>b.classList.toggle('on',Number(b.dataset.n)===wScores[p.dataset.f])))}
 let wKey=null,wInsight='',sample=null,wPlaced=false;const ai=()=>!!sample&&settings?.ai!==false;
 function openWrite(key,ask){
-  $('#wAsk').textContent=ask||'Write it out.';
+  $('#wAsk').textContent=ask||'What’s on your mind?';
   wKey=key||jday();const e=entries.find(x=>x.id===wKey);
   $('#wDate').textContent=nice(wKey)+(e?' · editing':'');
-  $('#wText').value=e?.text||'';$('#wLine').value=e?.line||'';const et=e?themeOf(e).id:'loose';wTheme=et;wManual=!!e;wPlaced=false;$('#wTheme').hidden=ai();paintChips();wScores={...(e?.scores||{})};
+  $('#wText').value=e?.text||'';$('#wLine').value=e?.line||'';const et=e?themeOf(e).id:'loose';wTheme=et;wManual=!!e;wPlaced=false;paintChips();wScores={...(e?.scores||{})};
   wInsight=e?.insight||'';$('#wIns').textContent=wInsight;$('#wPick').hidden=!ai();$('#wSleep').value=e?.sleepH??'';
-  $('#wSave').textContent=e?'Save changes':'Add tonight’s star';
-  $('#wStatus').textContent=live?'':'This is the sample sky, so nothing you write here is saved.';
-  paintW();openSheet('write');
+  $('#wSave').textContent=e?'Save changes':'Save';showExtra(!!e||(live&&!ai()));
+  $('#wStatus').textContent='';
+  paintW();openSheet('write');$('#wText').focus({preventScroll:true});
   try{const d=localStorage.getItem('draft:'+wKey);if(d&&d!==(e?.text||'')){$('#wText').value=d;$('#wStatus').textContent='Picked up your unsaved draft.'}}catch{}
 }
 let draftT=null;$('#wText').addEventListener('input',()=>{clearTimeout(draftT);draftT=setTimeout(()=>{try{localStorage.setItem('draft:'+wKey,$('#wText').value)}catch{}},400)});
 $('#tWrite').onclick=e=>{e.stopPropagation();openWrite()};
 $('#wSave').onclick=async()=>{
-  const text=$('#wText').value.trim();let line=$('#wLine').value.trim();
+  const text=$('#wText').value.trim(),line=$('#wLine').value.trim(),chose=wManual;
   if(!text&&!line){$('#wStatus').textContent='Write something first, even one line.';return}
   if(!live){$('#wStatus').textContent='This is the sample sky, so nothing was saved.';return}
-  if(ai()&&text&&(!line||!wManual)){$('#wStatus').textContent=line?'Placing your star…':'Pulling the line that matters…';await pick(true,!!line)}
+  if(ai()&&text&&(!line||!wManual)){$('#wStatus').textContent=line?'Placing your star…':'Finding the line that matters…';$('#wSave').disabled=true;await pick(true,!!line)}
   const prev=entries.find(x=>x.id===wKey);
   const doc={date:wKey,kind:'night',text,line:$('#wLine').value.trim()||text.split(/(?<=[.!?])\s+/)[0].slice(0,220),insight:wInsight||null,theme:wTheme,scores:wScores,
     sleepH:$('#wSleep').value===''?null:Number($('#wSleep').value),later:prev?.later||[],
     savedAt:prev?.savedAt||new Date().toISOString(),editedAt:new Date().toISOString()};
   $('#wSave').disabled=true;$('#wStatus').textContent='Saving…';
-  justAdded={id:wKey,fresh:!prev};saving=true;
+  justAdded={id:wKey,fresh:!prev,note:pickedNote(!!line,chose)};saving=true;
   try{await db.doc('entries/'+wKey).set(doc);saving=false;try{localStorage.removeItem('draft:'+wKey)}catch{}
     $('#wStatus').textContent='';closeAll();land();checkRecap()}
   catch(err){saving=false;justAdded=null;$('#wStatus').textContent='Couldn’t save: '+(err?.message||'try again')+'. Your text is still here.'}
   finally{$('#wSave').disabled=false}
 };
+/* whatever they didn't choose themselves, say so, with a way to change it */
+function pickedNote(typed,chose){
+  const name=THEMES.find(t=>t.id===wTheme)?.name||LOOSE.name,mine=!!$('#wLine').value.trim();
+  if(!typed&&!chose&&mine&&wPlaced)return'Claude picked this line and put it in '+name+'.';
+  return[typed?'':mine?'Claude picked this line.':'This is your first sentence.',chose?'':wPlaced?'Claude put it in '+name+'.':'It’s in '+name+'.'].filter(Boolean).join(' ')}
 let justAdded=null,saving=false;
 /* the saved entry can reach the page before or after the save finishes, so both call this */
-function land(){if(!justAdded||saving)return;const e=entries.find(x=>x.id===justAdded.id);if(!e)return;const j=justAdded;justAdded=null;drawSky();
-  if(j.fresh){take();flyToStar(e);dest.innerHTML='<b>'+(entries.length===1?'Your first star':'Tonight’s star')+'</b>'+esc(themeOf(e).name);dest.classList.add('on');clearTimeout(arriveT);arriveT=setTimeout(()=>dest.classList.remove('on'),6500)}}
+function land(){if(!justAdded||saving)return;const e=entries.find(x=>x.id===justAdded.id);if(!e)return;const j=justAdded;justAdded=null;drawSky();take();openStar(e);
+  if(j.note){$('#vPicked').hidden=false;$('#vPickedText').textContent=j.note}
+  if(j.fresh){dest.innerHTML='<b>'+(entries.length===1?'Your first star':'Tonight’s star')+'</b>'+esc(themeOf(e).name);dest.classList.add('on');clearTimeout(arriveT);arriveT=setTimeout(()=>dest.classList.remove('on'),6500)}}
 async function pick(quiet,keepLine){
   const text=$('#wText').value.trim();if(!ai()||!text){if(!quiet)$('#wIns').textContent='Write the entry first.';return}
   const btn=$('#wPick');btn.disabled=true;if(!quiet)$('#wIns').textContent='Reading your entry…';
@@ -923,8 +952,9 @@ function openTrends(){
     return `<div class="trend"><div>${esc(f.name)}<small>last 30 days</small></div>${spark(v,5)}<div class="v">${a}<small>7-day avg</small></div></div>`});
   const sl=days.map(k=>by[k]?.sleepH??null),s7=sl.slice(-7).filter(x=>x!=null);
   rows.push(`<div class="trend"><div>Hours slept<small>hours</small></div>${spark(sl,10)}<div class="v">${s7.length?(s7.reduce((p,c)=>p+c,0)/s7.length).toFixed(1)+'h':'–'}<small>7-day avg</small></div></div>`);
-  $('#tRows').innerHTML=rows.join('');
-  $('#tMeta').textContent=nights.length+(nights.length===1?' night':' nights')+' journaled. The dashed line is a 3.';
+  const rated=days.some(k=>by[k]&&(Object.keys(by[k].scores||{}).length||by[k].sleepH!=null));
+  $('#tRows').innerHTML=rated?rows.join(''):'<p>To see your days here, open “Add more” when you write and rate the day or add your sleep.</p>';$('#tInsight').hidden=!rated;
+  $('#tMeta').textContent=nights.length+(nights.length===1?' night':' nights')+' journaled.'+(rated?' The dashed line is a 3.':'');
   const withS=nights.filter(e=>Number.isFinite(sleepOf(e))&&e.scores?.focus!=null),hi=withS.filter(e=>sleepOf(e)>=7),lo=withS.filter(e=>sleepOf(e)<7);
   const m=a=>a.reduce((p,e)=>p+e.scores.focus,0)/a.length;
   $('#tInsight').textContent=hi.length>=5&&lo.length>=5&&Math.abs(m(hi)-m(lo))>=.5
@@ -942,7 +972,7 @@ $('#tExport').onclick=async()=>{
 $('#tTrends').onclick=e=>{e.stopPropagation();openTrends()};
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>e.stopPropagation()));
 
-function route(){const h=location.hash.slice(1);if(needSetup)return;if(h==='write')openWrite();else if(h==='trends')openTrends();else if(h==='find')openFind();else if(h==='recap'&&recaps.length)openRecap([...recaps].sort((a,b)=>a.to<b.to?1:-1)[0].id)}
+function route(){const h=location.hash.slice(1);if(needSetup)return;if(h==='write')openWrite();else if(h==='trends')openTrends();else if(h==='find')openFind();else if(h==='recap'&&recaps.length)openRecap(lastRecap().id)}
 
 function applySettings(x){const same=settings&&JSON.stringify(settings.galaxies)===JSON.stringify(x.galaxies);settings=x;
   if(!same||THEMES.length<2){if(active&&!x.galaxies.some(g=>g.id===active.id))active=null;setThemes(x.galaxies);if(active)active=THEMES.find(t=>t.id===active.id)}
@@ -953,7 +983,7 @@ buildUniverse();$('#sub').textContent='Opening your sky…';
 const timer=setTimeout(showSample,10000);
 (async()=>{
   if(!window.claude?.use){clearTimeout(timer);showSample();return}
-  claude.use('sample').then(x=>{sample=x;$('#wPick').hidden=!ai();if($('#setup').classList.contains('open'))$('#sAiRow').hidden=!sample;if(live&&settings)checkRecap()},()=>{});
+  claude.use('sample').then(x=>{sample=x;$('#wPick').hidden=!ai();paintW();if($('#setup').classList.contains('open'))$('#sAiRow').hidden=!sample;if(live&&settings)checkRecap()},()=>{});
   try{db=await claude.use('db')}catch{}
   if(!db){clearTimeout(timer);showSample();return}
   let gotE=null,gotS;
@@ -963,7 +993,6 @@ const timer=setTimeout(showSample,10000);
     if(!gotS){if(!needSetup){needSetup=true;drawSky();openSetup()}return}
     needSetup=false;applySettings(gotS);
     land();
-    $('#note').hidden=entries.length>0;if(!entries.length)$('#hint3').hidden=true;$('#note').textContent='Your sky is ready. Tap “Tonight’s entry” to add the first star.';
     if(first){lookBack();route()}
     checkRecap()};
   const fail=err=>{clearTimeout(timer);$('#sub').textContent='Couldn’t open your sky: '+(err?.message||'unknown error')+'. Reload to try again.'};
